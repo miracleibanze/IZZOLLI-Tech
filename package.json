@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "tsx --test tests/*.test.ts",
+    "check": "node --max-old-space-size=2048 node_modules/typescript/bin/tsc --noEmit",
+    "test": "node --max-old-space-size=2048 node_modules/tsx/dist/cli.mjs --test tests/*.test.ts",
+    "build:constrained": "node --max-old-space-size=2048 node_modules/next/dist/bin/next build --webpack",
     "seed:local-super-admin": "tsx scripts/seed-local-super-admin.ts"
   },
   "dependencies": {

@@ -174,18 +174,19 @@ Audit log records and an authorized SUPER_ADMIN/settings-manage audit log page e
 ## Phase 9 — Hardening and release
 
 - [~] Security and authorization tests.
-- [ ] Workflow and concurrency tests.
+- [~] Workflow and concurrency tests.
 - [ ] Responsive and accessibility checks.
-- [~] Lint, type-check, build, and relevant test suites.
-- [ ] Update setup and deployment documentation.
+- [x] TypeScript, unit tests, and constrained production build.
+- [x] Update setup and deployment documentation.
+- [x] Update setup and deployment documentation.
 
 Validation state:
 - `npx tsc --noEmit` passes.
-- `npm test` passes 5 focused authentication and Admissions tests.
+- `npm test` passes focused authentication, Admissions, and Learning workflow tests.
 - Earlier successful builds passed compilation, type checking, static generation, and build trace collection.
 - The latest expanded build reaches successful compilation and TypeScript checking; Windows static-generation workers are then killed by an out-of-memory process.
 - A final low-worker `next build --webpack` with `cpus: 1` succeeds compilation, type checking, static generation, and build trace collection.
-- Strict TypeScript and 5 unit tests pass.
+- Strict TypeScript and 8 unit tests pass.
 - Database-backed public routes stream safely and do not require MongoDB for the shell build.
 - No dedicated ESLint configuration/dependency is present; strict TypeScript is the configured static check.
 

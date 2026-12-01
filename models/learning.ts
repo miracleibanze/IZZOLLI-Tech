@@ -72,6 +72,7 @@ const paymentSchema = new Schema({
   planId: { type: Schema.Types.ObjectId, ref: "SubscriptionPlan", required: true },
   method: { type: String, required: true, maxlength: 120 },
   amount: { type: Number, required: true, min: 0 },
+  currency: { type: String, required: true, maxlength: 12 },
   transactionReference: { type: String, required: true, maxlength: 180 },
   paidAt: { type: Date, required: true },
   status: { type: String, enum: ["PENDING", "UNDER_REVIEW", "VERIFIED", "REJECTED", "REFUNDED", "CANCELLED"], default: "PENDING" },

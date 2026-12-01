@@ -148,6 +148,7 @@ export const manualPaymentSchema = z.object({
   enrollmentId: z.string().regex(/^[0-9a-fA-F]{24}$/),
   method: z.string().trim().min(2).max(120),
   amount: z.number().finite().min(0),
+  currency: z.string().trim().length(3).toUpperCase().optional(),
   transactionReference: z.string().trim().min(2).max(180),
   paidAt: z.coerce.date(),
 }).strict();

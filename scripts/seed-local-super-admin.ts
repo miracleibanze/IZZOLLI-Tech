@@ -3,9 +3,9 @@ import { loadEnvConfig } from "@next/env";
 loadEnvConfig(process.cwd());
 
 async function seedLocalSuperAdmin() {
-  if (process.env.NODE_ENV !== "development") {
+  if (process.env.NODE_ENV === "production") {
     throw new Error(
-      "The local super-admin seed can only run with NODE_ENV=development.",
+      "The local super-admin seed refuses to run with NODE_ENV=production.",
     );
   }
 
