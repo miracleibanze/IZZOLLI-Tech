@@ -142,6 +142,39 @@ const lessonProgressSchema = new Schema({
 }, { timestamps: true, strict: "throw" });
 lessonProgressSchema.index({ studentId: 1, lessonId: 1 }, { unique: true });
 
+const quizAttemptSchema = new Schema({
+  quizId: { type: Schema.Types.ObjectId, ref: "Quiz", required: true, index: true },
+  studentId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
+  answers: { type: Schema.Types.Mixed, default: {} },
+  startedAt: { type: Date, required: true },
+  submittedAt: Date,
+  expiresAt: { type: Date, required: true },
+  objectiveScore: { type: Number, default: 0 },
+  manualScore: { type: Number, default: 0 },
+  status: { type: String, enum: ["IN_PROGRESS", "SUBMITTED", "EXPIRED"], default: "IN_PROGRESS" },
+}, { timestamps: true, strict: "throw" });
+
+const gradeSchema = new Schema({
+  studentId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
+  courseId: { type: Schema.Types.ObjectId, ref: "Course", required: true, index: true },
+  sourceType: { type: String, enum: ["ASSIGNMENT", "QUIZ"], required: true },
+  sourceId: { type: Schema.Types.ObjectId, required: true },
+  marks: { type: Number, required: true },
+  feedback: { type: String, maxlength: 5000 },
+  publishedAt: Date,
+  gradingHistory: { type: [Schema.Types.Mixed], default: [] },
+}, { timestamps: true, strict: "throw" });
+
+const announcementSchema = new Schema({
+  title: { type: String, required: true, maxlength: 180 },
+  body: { type: String, required: true, maxlength: 10000 },
+  authorId: { type: Schema.Types.ObjectId, ref: "User", required: true },
+  targets: { type: [Schema.Types.Mixed], default: [] },
+  publishAt: { type: Date, default: Date.now },
+  expiresAt: Date,
+  readBy: { type: [Schema.Types.ObjectId], ref: "User", default: [] },
+}, { timestamps: true, strict: "throw" });
+
 export const CourseCategory = models.CourseCategory || model("CourseCategory", courseCategorySchema);
 export const Course = models.Course || model("Course", courseSchema);
 export const SubscriptionPlan = models.SubscriptionPlan || model("SubscriptionPlan", planSchema);
@@ -154,3 +187,6 @@ export const AssignmentSubmission = models.AssignmentSubmission || model("Assign
 export const Quiz = models.Quiz || model("Quiz", quizSchema);
 export const QuizQuestion = models.QuizQuestion || model("QuizQuestion", quizQuestionSchema);
 export const LessonProgress = models.LessonProgress || model("LessonProgress", lessonProgressSchema);
+export const QuizAttempt = models.QuizAttempt || model("QuizAttempt", quizAttemptSchema);
+export const Grade = models.Grade || model("Grade", gradeSchema);
+export const Announcement = models.Announcement || model("Announcement", announcementSchema);

@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Course, SubscriptionPlan } from "@/models/learning";
 import { connection } from "next/server";
+import { CourseEnrollment } from "@/components/learning/course-enrollment";
 
 export default async function CourseDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -24,6 +25,10 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
         <Card className="p-6">
           <h2 className="font-bold text-[#123B75]">Available plans</h2>
           {plans.length === 0 ? <p className="mt-3 text-sm text-[#64748B]">No plans are currently available.</p> : <div className="mt-4 space-y-3">{plans.map((plan) => <div key={String(plan._id)} className="rounded-xl border border-[#E2E8F0] p-4"><p className="font-semibold text-[#0F172A]">{plan.name}</p><p className="mt-1 text-sm text-[#64748B]">{plan.currency} {plan.price.toLocaleString()} · {plan.billingPeriod || "Billing period not specified"}</p></div>)}</div>}
+          <CourseEnrollment
+            courseId={String(course._id)}
+            plans={plans.map((plan) => ({ id: String(plan._id), name: plan.name, price: plan.price, currency: plan.currency }))}
+          />
         </Card>
       </div>
     </PublicShell>

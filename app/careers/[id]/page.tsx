@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Job } from "@/models/operations";
 import { connection } from "next/server";
+import { JobApplicationForm } from "@/components/careers/job-application-form";
 
 export default async function JobDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -21,6 +22,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
         {(job.responsibilities as string[]).length ? <div className="mt-5"><h3 className="font-semibold text-[#0F172A]">Responsibilities</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-[#64748B]">{(job.responsibilities as string[]).map((item) => <li key={item}>{item}</li>)}</ul></div> : null}
         {(job.qualifications as string[]).length ? <div className="mt-5"><h3 className="font-semibold text-[#0F172A]">Qualifications</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-[#64748B]">{(job.qualifications as string[]).map((item) => <li key={item}>{item}</li>)}</ul></div> : null}
         <p className="mt-6 text-sm font-semibold text-[#475569]">Application deadline: {job.deadline.toLocaleDateString()}</p>
+        <JobApplicationForm jobId={String(job._id)} />
       </Card>
     </PublicShell>
   );

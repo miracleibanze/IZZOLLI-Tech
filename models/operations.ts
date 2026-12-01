@@ -106,6 +106,36 @@ const jobApplicationSchema = new Schema({
   internalNotes: { type: [Schema.Types.Mixed], default: [] },
 }, { timestamps: true, strict: "throw" });
 
+const interviewSchema = new Schema({
+  applicationId: { type: Schema.Types.ObjectId, ref: "JobApplication", required: true, index: true },
+  scheduledAt: { type: Date, required: true },
+  format: { type: String, enum: ["ONLINE", "PHYSICAL"], required: true },
+  locationOrLink: { type: String, required: true, maxlength: 2048 },
+  interviewers: { type: [{ type: Schema.Types.ObjectId, ref: "User" }], default: [] },
+  status: { type: String, enum: ["SCHEDULED", "COMPLETED", "CANCELLED", "RESCHEDULED"], default: "SCHEDULED" },
+  notes: { type: String, maxlength: 3000 },
+}, { timestamps: true, strict: "throw" });
+
+const eventWorkerAssignmentSchema = new Schema({
+  eventId: { type: Schema.Types.ObjectId, ref: "Event", required: true, index: true },
+  workerUserId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
+  role: { type: String, required: true, maxlength: 120 },
+  shifts: { type: [Schema.Types.Mixed], default: [] },
+  attendance: { type: String, enum: ["PENDING", "PRESENT", "ABSENT"], default: "PENDING" },
+  status: { type: String, enum: ["ASSIGNED", "CONFIRMED", "COMPLETED", "CANCELLED"], default: "ASSIGNED" },
+  assignedBy: { type: Schema.Types.ObjectId, ref: "User", required: true },
+}, { timestamps: true, strict: "throw" });
+
+const eventTaskSchema = new Schema({
+  eventId: { type: Schema.Types.ObjectId, ref: "Event", required: true, index: true },
+  title: { type: String, required: true, maxlength: 180 },
+  description: { type: String, maxlength: 3000 },
+  assignees: { type: [{ type: Schema.Types.ObjectId, ref: "User" }], default: [] },
+  dueAt: Date,
+  status: { type: String, enum: ["PENDING", "IN_PROGRESS", "COMPLETED", "CANCELLED"], default: "PENDING" },
+  completionNote: { type: String, maxlength: 3000 },
+}, { timestamps: true, strict: "throw" });
+
 const notificationSchema = new Schema({
   recipientId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
   title: { type: String, required: true, maxlength: 180 },
@@ -127,3 +157,6 @@ export const VolunteerApplication = models.VolunteerApplication || model("Volunt
 export const Job = models.Job || model("Job", jobSchema);
 export const JobApplication = models.JobApplication || model("JobApplication", jobApplicationSchema);
 export const Notification = models.Notification || model("Notification", notificationSchema);
+export const Interview = models.Interview || model("Interview", interviewSchema);
+export const EventWorkerAssignment = models.EventWorkerAssignment || model("EventWorkerAssignment", eventWorkerAssignmentSchema);
+export const EventTask = models.EventTask || model("EventTask", eventTaskSchema);

@@ -5,6 +5,7 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { University, UniversityProgram } from "@/models/admissions";
 import { Types } from "mongoose";
 import { connection } from "next/server";
+import { AdmissionsApplicationRequest } from "@/components/admissions/application-request";
 
 export default async function UniversityDetailPage({
   params,
@@ -43,6 +44,12 @@ export default async function UniversityDetailPage({
           {university.officialWebsiteUrl ? <a href={university.officialWebsiteUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex text-sm font-semibold text-[#155EEF]">Visit official website</a> : null}
         </Card>
       </div>
+      <Card className="mt-5 p-6">
+        <AdmissionsApplicationRequest
+          universityId={String(university._id)}
+          programs={programs.map((program) => ({ id: String(program._id), name: program.name, studyLevel: String(program.studyLevel) }))}
+        />
+      </Card>
     </PublicShell>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LogoutButton } from "@/components/auth/logout-button";
+import { NotificationMenu } from "@/components/notifications/notification-menu";
 
 export function DashboardShell({
   fullName,
@@ -21,6 +22,7 @@ export function DashboardShell({
             IZZOLLI <span className="text-[#155EEF]">Tech</span>
           </Link>
           <nav className="flex items-center gap-2" aria-label="Account navigation">
+            <NotificationMenu />
             <Link
               href="/home"
               className="hidden min-h-10 items-center rounded-lg px-3 text-sm font-semibold text-[#475569] hover:bg-[#F1F5F9] sm:inline-flex"

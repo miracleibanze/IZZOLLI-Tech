@@ -5,6 +5,7 @@ import { requirePermission } from "@/lib/auth/authorization";
 import { connectToDatabase } from "@/lib/mongodb";
 import { writeAuditLog } from "@/lib/auth/audit";
 import { Enrollment, Payment } from "@/models/learning";
+import { createNotification } from "@/lib/notifications";
 
 const verifySchema = z.object({
   status: z.enum(["VERIFIED", "REJECTED"]),
@@ -43,6 +44,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       targetId: payment._id,
       before: { status: beforeStatus },
       after: { status: parsed.data.status, reviewNote: parsed.data.reviewNote },
+    });
+    await createNotification({
+      recipientId: payment.studentId,
+      title: "Course payment reviewed",
+      message: `Your payment was ${parsed.data.status.toLowerCase()}.`,
+      resourceType: "Payment",
+      resourceId: payment._id,
     });
     return successResponse({ paymentId: payment._id.toString(), status: payment.status });
   } catch (error) {

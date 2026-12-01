@@ -17,9 +17,13 @@ export async function POST(request: Request) {
     if (parsed.data.preferredStartAt.getTime() <= Date.now()) {
       throw new ApiError(422, "MEETING_TIME_INVALID", "Preferred meeting time must be in the future.");
     }
+    const start = parsed.data.preferredStartAt;
     const conflict = await Meeting.findOne({
       status: "CONFIRMED",
-      confirmedStartAt: parsed.data.preferredStartAt,
+      confirmedStartAt: {
+        $gte: new Date(start.getTime() - 60 * 60 * 1000),
+        $lt: new Date(start.getTime() + 60 * 60 * 1000),
+      },
     }).select("_id");
     if (conflict) throw new ApiError(409, "MEETING_CONFLICT", "That meeting time is already confirmed.");
     const meeting = await Meeting.create({
