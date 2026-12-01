@@ -361,3 +361,33 @@ export const eventTaskSchema = z.object({
   assigneeIds: z.array(z.string().regex(/^[0-9a-fA-F]{24}$/)).max(1000).optional(),
   dueAt: z.coerce.date().optional(),
 }).strict();
+
+export const quizCreateSchema = z.object({
+  courseId: z.string().regex(/^[0-9a-fA-F]{24}$/),
+  title: z.string().trim().min(2).max(180),
+  opensAt: z.coerce.date().optional(),
+  closesAt: z.coerce.date().optional(),
+  durationMinutes: z.number().int().min(1).max(1440).optional(),
+  attemptsAllowed: z.number().int().min(1).max(100),
+  passingScore: z.number().min(0),
+  totalMarks: z.number().min(0),
+  randomize: z.boolean().optional(),
+  releaseResults: z.boolean().optional(),
+  published: z.boolean().optional(),
+}).strict();
+
+export const quizQuestionCreateSchema = z.object({
+  type: z.enum(["SHORT_ANSWER", "MULTIPLE_CHOICE", "MULTIPLE_SELECT", "TRUE_FALSE"]),
+  prompt: z.string().trim().min(2).max(3000),
+  options: z.array(z.string().trim().min(1).max(300)).max(100).optional(),
+  marks: z.number().finite().min(0),
+  correctObjectiveAnswer: z.unknown().optional(),
+  manualGradingRequired: z.boolean().optional(),
+  order: z.number().int().min(0).optional(),
+}).strict();
+
+export const quizManualGradeSchema = z.object({
+  manualScore: z.number().finite().min(0),
+  publish: z.boolean().optional(),
+  feedback: z.string().trim().max(5000).optional(),
+}).strict();

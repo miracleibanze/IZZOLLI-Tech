@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
     authInterrupts: true,
+    cpus: 1,
   },
   serverExternalPackages: ["mongoose", "mongodb"],
   cacheComponents: true,

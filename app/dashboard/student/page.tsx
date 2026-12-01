@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { getCurrentPrincipal, getDashboardPath } from "@/lib/auth/authorization";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Enrollment, AssignmentSubmission, Grade } from "@/models/learning";
+import Link from "next/link";
 
 export default function StudentDashboardPage() {
   return (
@@ -67,6 +68,7 @@ async function StudentDashboard() {
                   <h3 className="font-semibold text-[#0F172A]">{course.title}</h3>
                   <p className="mt-2 text-sm text-[#64748B]">{enrollment.status.replaceAll("_", " ")} · {enrollment.progress}% complete</p>
                   <p className="mt-1 text-xs text-[#64748B]">Payment: {enrollment.paymentStatus.replaceAll("_", " ")}</p>
+                  {enrollment.status === "ACTIVE" ? <Link href={`/dashboard/student/learning/${String(enrollment.courseId)}`} className="mt-3 inline-flex text-sm font-semibold text-[#155EEF]">Continue learning</Link> : null}
                 </Card>
               );
             })}

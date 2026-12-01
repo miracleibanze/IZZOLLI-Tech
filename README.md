@@ -41,7 +41,13 @@ It does not print or reset the configured password.
 npx.cmd tsc --noEmit
 npm.cmd test
 npm.cmd run build
+npx.cmd next build --webpack
 ```
+
+For constrained Windows environments, the workspace is configured with
+`experimental.cpus: 1` and the webpack build command uses a single build worker.
+Production builds still require environment setup and may depend on MongoDB
+only for database-backed request-time routes.
 
 ## MVP storage scope
 

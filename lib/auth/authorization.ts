@@ -4,6 +4,7 @@ import { getPermissions, hasPermission, type Permission } from "@/lib/auth/permi
 import { findSessionUser, getSessionToken } from "@/lib/auth/session";
 import type { RoleName } from "@/models/role";
 import type { UserDocument } from "@/models/user";
+import { connection } from "next/server";
 
 export type PopulatedRole = {
   _id: unknown;
@@ -18,6 +19,7 @@ export type Principal = Omit<UserDocument, "roles"> & {
 };
 
 export async function getCurrentPrincipal(): Promise<Principal | null> {
+  await connection();
   const token = await getSessionToken();
   if (!token) {
     return null;

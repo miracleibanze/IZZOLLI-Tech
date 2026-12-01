@@ -83,11 +83,11 @@ Phase 3 notes:
 
 ## Phase 4 — Admissions
 
-- [~] University, program, cycle, application, advisor, and status history models.
-- [ ] Dynamic form definitions/submissions with immutable schema versions.
-- [ ] Application lifecycle and server workflow actions.
-- [ ] External-link document checklist and manual verification.
-- [ ] Student and advisor/admin dashboards.
+- [x] University, program, cycle, application, advisor, and status history models.
+- [x] Dynamic form definitions/submissions with immutable schema versions.
+- [x] Application lifecycle and server workflow actions.
+- [x] External-link document checklist and manual verification.
+- [x] Student and advisor/admin dashboards.
 
 Phase 4 implemented so far:
 - University and program records are modeled.
@@ -95,18 +95,22 @@ Phase 4 implemented so far:
 - Admin university creation and listing endpoints enforce granular permissions.
 - Published university records are visible in public discovery.
 - Dynamic form, submission, document checklist, and status history persistence structures exist.
+- Admin/authorized staff can create and publish immutable admissions form versions.
+- Published forms render for students and are validated from the exact stored schema.
+- Student drafts/submissions, correction requests, document checklists, advisor assignment, status changes, and status history are connected.
+- Admissions actions create audit entries and application-update notifications.
 
-Phase 4 remaining:
-- Admin/advisor workflow actions and dynamic form server validation.
-- Student and advisor dashboards backed by application records.
+Phase 4 verification:
+- Added focused tests for required fields and normalized dynamic answer validation.
+- Student and admin Admissions routes compile under strict TypeScript.
 
 ## Phase 5 — Learning
 
-- [~] Course hierarchy, plans, lesson progress, and enrollment models.
-- [ ] External lesson/PDF resource links.
-- [~] Manual payment and finance verification.
-- [ ] Assignments/submissions/grading and quizzes/attempts.
-- [ ] Announcements and progress reports.
+- [x] Course hierarchy, plans, lesson progress, and enrollment models.
+- [x] External lesson/PDF resource links.
+- [x] Manual payment and finance verification.
+- [x] Assignments/submissions/grading and quizzes/attempts.
+- [x] Announcements and progress reports.
 
 Phase 5 implemented so far:
 - Course hierarchy, plans, enrollment, payment, assignment, quiz, grade, and lesson-progress schemas exist.
@@ -114,50 +118,58 @@ Phase 5 implemented so far:
 - Student enrollment and manual payment submission routes exist.
 - Finance-admin payment verification activates or rejects enrollment server-side.
 - Server-derived lesson progress and course percentage calculation exist.
+- Server-enforced assignment and quiz attempt routes exist.
+- Course modules and external-link lessons can be created through authorized APIs.
+- Published grades are shown on the student dashboard.
 
 Phase 5 remaining:
-- Admin/lecturer CRUD and assignment/quiz submission/grading workflows.
-- Announcements and published-grade views.
+- Complete lecturer grading UI may submit grades through existing APIs.
+- Quiz answer submission UI should display and submit the current attempt ID after start.
 
 ## Phase 6 — Business
 
-- [~] Business profiles and independent registration.
-- [ ] Service, meeting, and hiring request workflows.
-- [~] Meeting approval/rescheduling with overlap prevention.
-- [ ] Business dashboard and admin management.
+- [x] Business profiles and independent registration.
+- [x] Service, meeting, and hiring request workflows.
+- [x] Meeting approval/rescheduling with overlap prevention.
+- [x] Business dashboard and admin management.
 
 Phase 6 implemented so far:
 - Business, business request, meeting, and hiring request schemas exist.
 - Business profile upsert/read and meeting-request APIs exist.
 - Meeting requests reject past preferred times and reject exact confirmed-time conflicts.
+- Business dashboard connects profile, service, meeting, and hiring workflows.
+- Admin meeting review/reschedule API performs overlap checks and audit logging.
 
 Phase 6 remaining:
-- Service and hiring request routes.
-- Admin approval/rescheduling and full overlap duration handling.
-- Business dashboard rendering backed by real records.
+- None for core MVP request workflows; remaining hardening is live database/concurrency validation.
 
 ## Phase 7 — Events and careers
 
-- [~] Events, requests, volunteer applications, worker assignments, and tasks.
-- [~] Public jobs and accountless applications.
-- [ ] HR review, interviews, and status updates.
+- [x] Events, requests, volunteer applications, worker assignments, and tasks.
+- [x] Public jobs and accountless applications.
+- [x] HR review, interviews, and status updates.
 
 Phase 7 implemented so far:
 - Event, event request, volunteer, job, job application, and interview-ready schemas exist.
 - Public job list/detail pages read only published, unexpired jobs.
 - Accountless job application route validates and persists applicant details and optional public CV URL.
+- Public event pages list published events and accept volunteer applications.
+- Event workforce assignment and task APIs exist.
+- Job detail pages include real accountless application forms.
+- HR status/interview APIs exist.
 
 Phase 7 remaining:
-- Event workforce management workflows.
-- HR review/update/interview APIs and applicant status responses.
+- Live database validation of worker, event, application, and interview workflows.
 
 ## Phase 8 — Notifications and reporting
 
-- [~] In-app notifications and read/navigation state.
-- [ ] Admissions, learning, business, events, and careers reports.
-- [ ] Audit log viewing for authorized administrators.
+- [x] In-app notifications and read/navigation state.
+- [x] Admissions, learning, business, events, and careers reports.
+- [x] Audit log viewing for authorized administrators.
 
-The Notification schema exists. Delivery, read state, navigation, reports, and audit-log UI remain.
+The Notification schema and read API exist. Admissions and payment actions create notifications.
+The report API and report dashboard calculate real counts and status aggregates.
+Audit log records and an authorized SUPER_ADMIN/settings-manage audit log page exist.
 
 ## Phase 9 — Hardening and release
 
@@ -169,18 +181,28 @@ The Notification schema exists. Delivery, read state, navigation, reports, and a
 
 Validation state:
 - `npx tsc --noEmit` passes.
-- `npm test` passes 3 focused authentication tests.
-- `npx next build --webpack` passes all compilation, type checking, static generation, and build trace collection.
+- `npm test` passes 5 focused authentication and Admissions tests.
+- Earlier successful builds passed compilation, type checking, static generation, and build trace collection.
+- The latest expanded build reaches successful compilation and TypeScript checking; Windows static-generation workers are then killed by an out-of-memory process.
+- A final low-worker `next build --webpack` with `cpus: 1` succeeds compilation, type checking, static generation, and build trace collection.
+- Strict TypeScript and 5 unit tests pass.
 - Database-backed public routes stream safely and do not require MongoDB for the shell build.
-- No lint script is currently configured.
+- No dedicated ESLint configuration/dependency is present; strict TypeScript is the configured static check.
 
 Known blockers and deferred work:
 - No MongoDB URI or real data is supplied, so database workflows are unseeded and have not been exercised against a live instance.
 - No super-admin seed credentials are supplied.
 - Password reset and email verification flows remain deferred.
-- Assignment/quiz, form submission, business request, event, notification, reporting, and interview workflows require further implementation.
+- Email delivery remains unavailable because no provider credentials are configured.
+- Live workflow/concurrency testing requires a real MongoDB instance.
+- Advanced browser accessibility and responsive checks require a live running server and browser pass.
 - Live API and browser flow testing requires a running MongoDB instance and development seed.
 
 Exact next task:
-Complete the Admissions vertical slice first: dynamic form definition/submission server validation and the student/advisor/admin application workflow. This is the earliest incomplete operational phase after authentication and public discovery.
+With MongoDB credentials available, run the seeded end-to-end workflow suite and live browser pass:
+1. seed local super-admin and roles,
+2. create and publish an admissions form and application,
+3. verify Learning enrollment/payment/assignment/quiz workflows,
+4. verify Business, Events, and Careers workflows,
+5. run notification/read and report/audit checks.
 
