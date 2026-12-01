@@ -7,8 +7,6 @@ import { getSessionToken } from "@/lib/auth/session";
 import { hashToken } from "@/lib/auth/crypto";
 import { Session } from "@/models/session";
 
-export const runtime = "nodejs";
-
 export async function POST(request: Request) {
   try {
     assertSameOrigin(request);

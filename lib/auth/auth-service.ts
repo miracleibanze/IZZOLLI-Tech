@@ -10,6 +10,7 @@ import {
 import type { RegistrationInput } from "@/lib/auth/validation";
 import { Session } from "@/models/session";
 import { User } from "@/models/user";
+import type { UserDocument } from "@/models/user";
 
 const BCRYPT_COST = 12;
 
@@ -189,7 +190,7 @@ export async function authenticateWithPassword(
     _id: mongoose.Types.ObjectId;
     fullName: string;
     email: string;
-    accountType: string;
+    accountType: UserDocument["accountType"];
     memberships: string[];
     status: string;
     mustChangePassword: boolean;
@@ -199,6 +200,13 @@ export async function authenticateWithPassword(
   const user = await User.findOne({ email }).select("+passwordHash");
   if (!user || !(await verifyPassword(password, user.passwordHash))) {
     throw new ApiError(401, "INVALID_CREDENTIALS", "Email or password is incorrect.");
+  }
+
+  const accountType = (["STUDENT", "BUSINESS", "STAFF"] as const).find(
+    (type) => type === user.accountType,
+  );
+  if (!accountType) {
+    throw new Error("The account has an unsupported account type.");
   }
 
   if (user.status !== "ACTIVE") {
@@ -218,7 +226,7 @@ export async function authenticateWithPassword(
       _id: user._id,
       fullName: user.fullName,
       email: user.email,
-      accountType: user.accountType,
+      accountType,
       memberships: user.memberships,
       status: user.status,
       mustChangePassword: user.mustChangePassword,

@@ -11,8 +11,6 @@ import { getDashboardPath } from "@/lib/auth/authorization";
 import { enforceRateLimit } from "@/lib/auth/rate-limit";
 import { loginSchema } from "@/lib/auth/validation";
 
-export const runtime = "nodejs";
-
 export async function POST(request: Request) {
   try {
     assertSameOrigin(request);

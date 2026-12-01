@@ -11,10 +11,8 @@ import { writeAuditLog } from "@/lib/auth/audit";
 import { requirePermission } from "@/lib/auth/authorization";
 import { updateUserRolesSchema } from "@/lib/auth/validation";
 import { connectToDatabase } from "@/lib/mongodb";
-import { ROLE_NAMES, Role } from "@/models/role";
+import { ROLE_NAMES, Role, type RoleName } from "@/models/role";
 import { User } from "@/models/user";
-
-export const runtime = "nodejs";
 
 export async function PATCH(
   request: Request,
@@ -48,7 +46,11 @@ export async function PATCH(
     }
 
     await connectToDatabase();
-    const target = await User.findById(id).populate("roles", "name");
+    const target = await User.findById(id).lean<{
+      _id: Types.ObjectId;
+      accountType: string;
+      roles: Types.ObjectId[];
+    }>();
     if (!target || target.accountType !== "STAFF") {
       throw new ApiError(404, "STAFF_USER_NOT_FOUND", "Staff account not found.");
     }
@@ -58,17 +60,15 @@ export async function PATCH(
       throw new ApiError(409, "ROLES_NOT_PROVISIONED", "One or more roles are unavailable.");
     }
 
-    const previousRoleIds = target.roles.map((role) => {
-      if (role instanceof Types.ObjectId) {
-        return role;
-      }
-      return (role as unknown as { _id: Types.ObjectId })._id;
-    });
-    const previousRoleNames = (target.roles as unknown as Array<{ name: string }>).map(
-      (role) => role.name,
+    const previousRoles = await Role.find({ _id: { $in: target.roles } })
+      .select("_id name")
+      .lean<Array<{ _id: Types.ObjectId; name: RoleName }>>();
+    const previousRoleIds = previousRoles.map((role) => role._id);
+    const previousRoleNames = previousRoles.map((role) => role.name);
+    await User.updateOne(
+      { _id: target._id },
+      { $set: { roles: roles.map((role) => role._id) } },
     );
-    target.roles = roles.map((role) => role._id);
-    await target.save();
 
     try {
       await writeAuditLog({

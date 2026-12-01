@@ -5,8 +5,6 @@ import { getSessionToken } from "@/lib/auth/session";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Session } from "@/models/session";
 
-export const runtime = "nodejs";
-
 export async function POST(request: Request) {
   try {
     assertSameOrigin(request);

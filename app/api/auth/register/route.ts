@@ -12,8 +12,6 @@ import { registerAccount } from "@/lib/auth/auth-service";
 import { enforceRateLimit } from "@/lib/auth/rate-limit";
 import { registrationSchema } from "@/lib/auth/validation";
 
-export const runtime = "nodejs";
-
 export async function POST(request: Request) {
   try {
     assertSameOrigin(request);

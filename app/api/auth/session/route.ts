@@ -1,10 +1,10 @@
 import { ApiError, errorResponse, successResponse } from "@/lib/api";
 import { getCurrentPrincipal } from "@/lib/auth/authorization";
-
-export const runtime = "nodejs";
+import { connection } from "next/server";
 
 export async function GET() {
   try {
+    await connection();
     const principal = await getCurrentPrincipal();
     if (!principal) {
       throw new ApiError(401, "UNAUTHENTICATED", "Sign in to continue.");

@@ -1,8 +1,15 @@
 import { model, models, Schema, Types } from "mongoose";
+import {
+  ACCOUNT_STATUSES,
+  ACCOUNT_TYPES,
+  SERVICE_MEMBERSHIPS,
+} from "@/lib/auth/constants";
 
-export const ACCOUNT_TYPES = ["STUDENT", "BUSINESS", "STAFF"] as const;
-export const ACCOUNT_STATUSES = ["ACTIVE", "SUSPENDED", "LOCKED"] as const;
-export const SERVICE_MEMBERSHIPS = ["ADMISSIONS", "TRAINING"] as const;
+export {
+  ACCOUNT_STATUSES,
+  ACCOUNT_TYPES,
+  SERVICE_MEMBERSHIPS,
+} from "@/lib/auth/constants";
 export type ServiceMembership = (typeof SERVICE_MEMBERSHIPS)[number];
 
 const educationSchema = new Schema(
@@ -71,6 +78,7 @@ export type UserDocument = {
   roles: Types.ObjectId[];
   memberships: (typeof SERVICE_MEMBERSHIPS)[number][];
   status: (typeof ACCOUNT_STATUSES)[number];
+  mustChangePassword: boolean;
   emailVerifiedAt?: Date;
   lastLoginAt?: Date;
 };

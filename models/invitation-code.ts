@@ -1,6 +1,7 @@
 import { model, models, Schema } from "mongoose";
+import { INVITATION_SCOPES } from "@/lib/auth/constants";
 
-export const INVITATION_SCOPES = ["ALL", "ADMISSIONS", "TRAINING"] as const;
+export { INVITATION_SCOPES } from "@/lib/auth/constants";
 
 const invitationCodeSchema = new Schema(
   {

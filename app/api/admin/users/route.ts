@@ -18,8 +18,6 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { Role } from "@/models/role";
 import { User } from "@/models/user";
 
-export const runtime = "nodejs";
-
 export async function GET(request: Request) {
   try {
     await requirePermission("users.read");

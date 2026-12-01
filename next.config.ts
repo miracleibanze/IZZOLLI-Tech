@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
     authInterrupts: true,
   },
+  serverExternalPackages: ["mongoose", "mongodb"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

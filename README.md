@@ -13,7 +13,7 @@ and careers.
 ## Local setup
 
 ```powershell
-npm.cmd install
+npm.cmd ci
 Copy-Item .env.example .env.local
 npm.cmd run dev
 ```
@@ -23,10 +23,23 @@ Open `http://localhost:3000`.
 Set `MONGODB_URI` and `AUTH_SECRET` in `.env.local` before using database or
 authentication features. The public foundation routes do not require MongoDB.
 
+To provision the built-in roles and a local development super-admin, set
+`SEED_SUPER_ADMIN_NAME`, `SEED_SUPER_ADMIN_EMAIL`, and
+`SEED_SUPER_ADMIN_PASSWORD` in `.env.local`. Then run:
+
+```powershell
+$env:NODE_ENV = "development"
+npm.cmd run seed:local-super-admin
+```
+
+The seed command refuses to run unless `NODE_ENV` is exactly `development`.
+It does not print or reset the configured password.
+
 ## Validation
 
 ```powershell
 npx.cmd tsc --noEmit
+npm.cmd test
 npm.cmd run build
 ```
 

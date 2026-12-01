@@ -14,6 +14,9 @@ export default function RootPage() {
 async function ResolveRootDestination() {
   const principal = await getCurrentPrincipal();
   if (principal) {
+    if (principal.mustChangePassword) {
+      redirect("/account/change-password");
+    }
     redirect(getDashboardPath(principal));
   }
   return <HomeLanding />;

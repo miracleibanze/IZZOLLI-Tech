@@ -7,7 +7,8 @@ import { useForm, type FieldPath } from "react-hook-form";
 import { studentRegistrationSchema } from "@/lib/auth/validation";
 import type { z } from "zod";
 
-type StudentValues = z.infer<typeof studentRegistrationSchema>;
+type StudentFormInput = z.input<typeof studentRegistrationSchema>;
+type StudentValues = z.output<typeof studentRegistrationSchema>;
 
 const STEPS = [
   "Account",
@@ -19,7 +20,7 @@ const STEPS = [
   "Review",
 ] as const;
 
-const STEP_FIELDS: FieldPath<StudentValues>[][] = [
+const STEP_FIELDS: FieldPath<StudentFormInput>[][] = [
   ["fullName", "email", "phone", "password"],
   ["countryOfResidence"],
   [
@@ -51,7 +52,7 @@ export function RegisterStudentForm() {
     trigger,
     watch,
     formState: { errors },
-  } = useForm<StudentValues>({
+  } = useForm<StudentFormInput, unknown, StudentValues>({
     resolver: zodResolver(studentRegistrationSchema),
     defaultValues: {
       accountType: "STUDENT",

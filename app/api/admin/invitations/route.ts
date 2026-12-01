@@ -14,8 +14,6 @@ import { createInvitationSchema } from "@/lib/auth/validation";
 import { connectToDatabase } from "@/lib/mongodb";
 import { InvitationCode } from "@/models/invitation-code";
 
-export const runtime = "nodejs";
-
 export async function GET(request: Request) {
   try {
     const actor = await requirePermission("invitationCodes.manage");

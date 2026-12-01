@@ -10,8 +10,6 @@ import { requirePermission } from "@/lib/auth/authorization";
 import { connectToDatabase } from "@/lib/mongodb";
 import { InvitationCode } from "@/models/invitation-code";
 
-export const runtime = "nodejs";
-
 export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ id: string }> },

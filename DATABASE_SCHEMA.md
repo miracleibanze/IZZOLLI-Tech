@@ -51,6 +51,10 @@ Indexes: userId plus revokedAt; TTL-style expiration on expiresAt, if deployment
 - `description`: String.
 - timestamps.
 
+The permission keys and descriptions are defined by the central TypeScript
+permission registry. The local development seed synchronizes those definitions
+and built-in role assignments to MongoDB.
+
 ### InvitationCode
 
 - `codeHash`: String, unique.
